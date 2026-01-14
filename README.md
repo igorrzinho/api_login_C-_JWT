@@ -20,7 +20,7 @@ Username: teste
 
 Email: teste@email
 
-Password: 1234
+## Password: 1234
 
 ## Running with Docker
 
@@ -37,5 +37,7 @@ Launch:
 ```
 docker compose up -d --build
 ```
+
+[API Documentation](http://localhost:5000/swagger/index.html)
 
 Note: Make sure Docker Desktop is installed and running. The --build flag ensures your latest code changes are included in the container.
