@@ -1,0 +1,20 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+public class User
+{
+    [Key]
+    [Column("Id")]
+    public int Id { get; set; }
+
+    [Column("Username")]
+    public string Username { get; set; }
+
+    [Column("Email")]
+    public string Email { get; set; }
+
+    [Column("Password")]
+    public string Password { get; set; }
+
+
+}

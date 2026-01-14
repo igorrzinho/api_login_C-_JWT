@@ -1,0 +1,22 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql_server_db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Teste123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+  apiautenticacao:
+    image: ${DOCKER_REGISTRY-}apiautenticacao
+    build:
+      context: ..
+      dockerfile: ApiAutenticacaoDotNet8/Dockerfile
+    depends_on:
+      - sqlserver
+
+volumes:
+  mssql_data:
